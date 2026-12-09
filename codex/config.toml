@@ -1,0 +1,23 @@
+# Eventium MCP for Codex CLI (~/.codex/config.toml)
+#
+# Endpoint and transport verified live; OAuth discovery verified 2026-12-09.
+#
+# USE THIS FORM. No token, no header: Codex reads the 401's WWW-Authenticate
+# challenge and runs the browser sign-in itself.
+[mcp_servers.eventium]
+url = "https://mcp.eventium.ai/mcp"
+
+# ---------------------------------------------------------------------------
+# The API-key header lane, recorded for its SHAPE only. It does not work today:
+# the developer-role grant table is empty, a console key is refused with 401,
+# and there is no token you can obtain that changes that.
+#
+# DO NOT write ${EVENTIUM_MCP_TOKEN} here. TOML HAS NO VARIABLE INTERPOLATION,
+# so unless your Codex build expands ${...} itself -- which is build-specific --
+# the client sends the literal text, dollar sign and braces included, as your
+# credential. That failure arrives as a 401, which is indistinguishable from the
+# two reasons above that are ALREADY true, so you would get a correct-sounding
+# explanation that is wrong for your situation and stop looking.
+#
+# [mcp_servers.eventium.http_headers]
+# Authorization = "Bearer YOUR_TOKEN_HERE"

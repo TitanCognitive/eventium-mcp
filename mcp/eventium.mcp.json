@@ -1,0 +1,32 @@
+{
+  "$comment": [
+    "Portable Eventium MCP client configuration.",
+    "Endpoint and transport verified live; OAuth discovery verified 2026-12-09.",
+    "",
+    "USE THE OAUTH FORM BELOW. It needs no token and no header: the client reads",
+    "the 401's WWW-Authenticate challenge, follows it to the protected-resource",
+    "metadata, finds api.eventium.ai as the authorization server, and runs a",
+    "browser sign-in with PKCE S256. That chain is verified end to end as a",
+    "DISCOVERY chain; nobody has yet completed consent and listed tools from a",
+    "third-party client, and this file does not claim otherwise.",
+    "",
+    "The API-key header lane is kept in headers_not_authorized_today purely as a",
+    "record of its shape. It does NOT work: the developer-role grant table is",
+    "empty, so a console key is refused with 401 \u2014 and there is no way for you to",
+    "obtain a token that would change that.",
+    "",
+    "Three of the seven memory tools (rule_add, rules_list, memory_persist)",
+    "cannot be authorized on this lane yet; the API cannot currently grant the",
+    "rule.* scopes the endpoint advertises."
+  ],
+  "mcpServers": {
+    "eventium": {
+      "type": "http",
+      "url": "https://mcp.eventium.ai/mcp"
+    }
+  },
+  "headers_not_authorized_today": {
+    "$comment": "Not a working configuration. See $comment above.",
+    "Authorization": "Bearer <token>"
+  }
+}
