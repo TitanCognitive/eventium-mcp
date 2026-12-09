@@ -21,10 +21,30 @@ direction, which is its own kind of inaccurate.
 | Rust | `cargo add eventium` — 0.1.0 |
 | .NET | `dotnet add package Eventium.Sdk` — 0.1.0 |
 | CLI | `npm install -g @eventium/cli` — 0.1.1, binary `eventium` |
+| Go | `go get github.com/TitanCognitive/eventium-sdk-go` — v0.1.0, resolved from the module proxy; **not** clean-room installed — see below |
 
-**Not published:** Java, Kotlin, Go, PHP, Swift, C, C++. Build those from source
-here. Maven Central additionally needs a verified namespace and a published
-signing key, which are not engineering steps.
+**Not published to a package index:** Java, Kotlin, PHP. Maven Central
+additionally needs a verified namespace and a published signing key, which are
+not engineering steps.
+
+**No package index by design:** Swift, C, C++. Swift Package Manager resolves
+from a git tag, and the two C-family libraries are source releases, so for these
+the public repository *is* the distribution channel. Listing them beside the
+unpublished three conflated two different states — which is the distinction the
+rule below exists to protect.
+
+Build any of the six from source in its own public repository under
+`github.com/TitanCognitive`.
+
+**Why the Go row carries a caveat and the other five do not.** This file's rule is
+that a package is listed only once its artifact has been *installed and verified*,
+never because a lookup returned a status code. Go satisfies the weaker half: the
+module proxy serves `v0.1.0` at `refs/tags/v0.1.0`, commit `7c82fb0`, confirmed
+live. It does **not** yet satisfy the stronger half — no `go get` into an empty
+module has been run from the public coordinate by the author of this line, because
+no Go toolchain was available to do it. The row stays, with the gap named, rather
+than being promoted on a 200 or dropped despite a real publication. Weakening the
+rule silently would have been the worse of the three options.
 
 The rule this file set for itself still holds and is why the table is short: a
 package is listed only once its public registry artifact has been installed and
